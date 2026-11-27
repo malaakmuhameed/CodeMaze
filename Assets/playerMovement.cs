@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class playerMovement : MonoBehaviour
 {
@@ -14,14 +15,24 @@ public class playerMovement : MonoBehaviour
 
     void Update()
     {
-        movement.x = Input.GetAxisRaw("Horizontal");
-        movement.y = Input.GetAxisRaw("Vertical");
+        if (QuestionManager.BlocksPlayerMovement || GameFlowUI.BlocksGameplay || Keyboard.current == null)
+        {
+            movement = Vector2.zero;
+            return;
+        }
+
+        var keyboard = Keyboard.current;
+        movement.x = (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed ? 1 : 0)
+                   - (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed ? 1 : 0);
+        movement.y = (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed ? 1 : 0)
+                   - (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed ? 1 : 0);
 
         movement = movement.normalized;
     }
 
     void FixedUpdate()
     {
+        if (QuestionManager.BlocksPlayerMovement || GameFlowUI.BlocksGameplay) movement = Vector2.zero;
         rb.MovePosition(
             rb.position + movement * moveSpeed * Time.fixedDeltaTime
         );
