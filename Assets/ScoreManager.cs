@@ -11,6 +11,7 @@ public class ScoreManager : MonoBehaviour
 
     public int Score { get; private set; }
     public int LevelStartScore { get; private set; }
+    public bool ScoreLocked { get; private set; }
     public event Action<int> ScoreChanged;
     public event Action GameOver;
 
@@ -22,7 +23,12 @@ public class ScoreManager : MonoBehaviour
         Score = Mathf.Max(1, initialScore);
     }
 
-    public void BeginLevel() => LevelStartScore = Score;
+    public void BeginLevel()
+    {
+        ScoreLocked = false;
+        LevelStartScore = Score;
+    }
+    public void LockScore() => ScoreLocked = true;
     public void CollectCoin() => ChangeScore(coinPoints);
     public void AnswerCorrectly() => ChangeScore(correctAnswerPoints);
     public void AnswerIncorrectly() => ChangeScore(-incorrectAnswerPenalty);
@@ -30,6 +36,7 @@ public class ScoreManager : MonoBehaviour
     public void RestartLevel()
     {
         Score = LevelStartScore;
+        ScoreLocked = false;
         ScoreChanged?.Invoke(Score);
     }
 
@@ -37,12 +44,13 @@ public class ScoreManager : MonoBehaviour
     {
         Score = Mathf.Max(1, initialScore);
         LevelStartScore = Score;
+        ScoreLocked = false;
         ScoreChanged?.Invoke(Score);
     }
 
     private void ChangeScore(int amount)
     {
-        if (Score <= 0) return;
+        if (ScoreLocked || Score <= 0) return;
         Score = Mathf.Max(0, Score + amount);
         ScoreChanged?.Invoke(Score);
         if (Score == 0) GameOver?.Invoke();
