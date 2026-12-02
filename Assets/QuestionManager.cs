@@ -14,6 +14,7 @@ public class QuestionManager : MonoBehaviour
 
     private DoorController currentDoor;
     private Coroutine closeRoutine;
+    private QuestionPanelLayout panelLayout;
     private bool answerPending;
     public bool IsOpen => currentDoor != null;
     public static bool BlocksPlayerMovement { get; private set; }
@@ -21,7 +22,7 @@ public class QuestionManager : MonoBehaviour
     private void Awake()
     {
         questionPanel.SetActive(false);
-        closeButton.onClick.AddListener(Close);
+        closeButton.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); Close(); });
         for (int i = 0; i < 4; i++)
         {
             int answerIndex = i;
@@ -43,6 +44,8 @@ public class QuestionManager : MonoBehaviour
         currentDoor = door;
         answerPending = false;
         BlocksPlayerMovement = true;
+        AudioManager.Instance?.StopWalking();
+        questionText.richText = false;
         questionText.text = question.questionText;
         feedbackText.text = string.Empty;
         for (int i = 0; i < 4; i++)
@@ -51,14 +54,24 @@ public class QuestionManager : MonoBehaviour
             answerButtons[i].interactable = true;
         }
         questionPanel.SetActive(true);
+        if (panelLayout == null)
+        {
+            panelLayout = questionPanel.GetComponent<QuestionPanelLayout>();
+            if (panelLayout == null) panelLayout = questionPanel.AddComponent<QuestionPanelLayout>();
+            panelLayout.Configure(questionText, feedbackText, answerButtons, answerTexts, closeButton);
+        }
+        panelLayout.Refresh();
     }
 
     public void SelectAnswer(int index)
     {
         if (!IsOpen || answerPending || index < 0 || index > 3) return;
+        AudioManager.Instance?.PlayButton();
         if (index != currentDoor.Question.correctAnswerIndex)
         {
+            AudioManager.Instance?.PlayWrong();
             feedbackText.text = "Incorrect. Try again!";
+            panelLayout.Refresh();
             ScoreManager.Instance?.AnswerIncorrectly();
             if (GameFlowUI.BlocksGameplay) return;
             answerPending = true;
@@ -67,7 +80,9 @@ public class QuestionManager : MonoBehaviour
         }
 
         answerPending = true;
+        AudioManager.Instance?.PlayCorrect();
         feedbackText.text = "Correct!";
+        panelLayout.Refresh();
         for (int i = 0; i < 4; i++) answerButtons[i].interactable = false;
         ScoreManager.Instance?.AnswerCorrectly();
         currentDoor.OpenDoor();

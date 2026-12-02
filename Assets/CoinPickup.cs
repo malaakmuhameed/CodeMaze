@@ -9,6 +9,7 @@ public class CoinPickup : MonoBehaviour
         if (collected || !other.CompareTag("Player") || GameFlowUI.BlocksGameplay) return;
         collected = true;
         ScoreManager.Instance?.CollectCoin();
+        AudioManager.Instance?.PlayCoin();
         gameObject.SetActive(false);
     }
 }

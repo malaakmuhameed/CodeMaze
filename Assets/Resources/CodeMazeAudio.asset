@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bfa8dfbdc3140b193f43f3a8511dd41, type: 3}
+  m_Name: CodeMazeAudio
+  m_EditorClassIdentifier: Assembly-CSharp::AudioCatalog
+  backgroundMusic: {fileID: 8300000, guid: 9b61b49c841a48948a87f7ce56fdf467, type: 3}
+  buttonClick: {fileID: 8300000, guid: 8608d1b4d2764c643a286ec3b87966dd, type: 3}
+  coin: {fileID: 8300000, guid: 3df09f5d32b71174d84b7425027f1283, type: 3}
+  walking: {fileID: 8300000, guid: ed208ebb7343c8d44a924bb5c990578c, type: 3}
+  correctAnswer: {fileID: 8300000, guid: 336576d8fb7afe54aa4a4e00488f96b4, type: 3}
+  wrongAnswer: {fileID: 8300000, guid: ced2d3eff55d99642a86306c516de386, type: 3}
+  levelComplete: {fileID: 8300000, guid: 869e494000c227740890b130270650db, type: 3}
+  gameOver: {fileID: 8300000, guid: f77ed2d243aee1847aba1f7eca10dbf3, type: 3}
+  musicVolume: 0.25
+  buttonVolume: 0.5
+  coinVolume: 0.6
+  walkingVolume: 0.2
+  correctVolume: 0.7
+  wrongVolume: 0.6
+  levelVolume: 0.8
+  gameOverVolume: 0.8

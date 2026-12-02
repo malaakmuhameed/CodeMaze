@@ -44,6 +44,7 @@ public class HomeMenuController : MonoBehaviour
     public void Play()
     {
         if (startingGame) return;
+        AudioManager.Instance?.PlayButton();
         startingGame = true;
         ScoreManager.Instance?.StartNewGame();
         SceneManager.LoadScene("Level1");
@@ -51,6 +52,7 @@ public class HomeMenuController : MonoBehaviour
 
     public void ShowHowToPlay()
     {
+        AudioManager.Instance?.PlayButton();
         mainButtons.SetActive(false);
         creditsPanel.SetActive(false);
         howToPlayPanel.SetActive(true);
@@ -59,6 +61,7 @@ public class HomeMenuController : MonoBehaviour
 
     public void ShowCredits()
     {
+        AudioManager.Instance?.PlayButton();
         mainButtons.SetActive(false);
         howToPlayPanel.SetActive(false);
         creditsPanel.SetActive(true);
@@ -68,6 +71,7 @@ public class HomeMenuController : MonoBehaviour
     public void Back()
     {
         if (!howToPlayPanel.activeSelf && !creditsPanel.activeSelf) return;
+        AudioManager.Instance?.PlayButton();
         howToPlayPanel.SetActive(false);
         creditsPanel.SetActive(false);
         mainButtons.SetActive(true);
@@ -76,7 +80,16 @@ public class HomeMenuController : MonoBehaviour
 
     public void ToggleSound()
     {
-        AudioPreference.SetMuted(!AudioPreference.IsMuted);
+        if (AudioPreference.IsMuted)
+        {
+            AudioPreference.SetMuted(false);
+            AudioManager.Instance?.PlayButton();
+        }
+        else
+        {
+            AudioManager.Instance?.PlayButton();
+            AudioPreference.SetMuted(true);
+        }
         RefreshSound();
     }
 

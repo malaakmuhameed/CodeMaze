@@ -43,6 +43,8 @@ public class GameFlowUI : MonoBehaviour
         if (finished) return;
         finished = true;
         BlocksGameplay = true;
+        AudioManager.Instance?.StopWalking();
+        AudioManager.Instance?.PlayGameOver();
         scoreManager.LockScore();
         FindFirstObjectByType<QuestionManager>()?.Close();
         if (gameOverMessageText != null)
@@ -55,6 +57,8 @@ public class GameFlowUI : MonoBehaviour
         if (finished) return;
         finished = true;
         BlocksGameplay = true;
+        AudioManager.Instance?.StopWalking();
+        AudioManager.Instance?.PlayLevelComplete();
         scoreManager.LockScore();
         if (string.IsNullOrEmpty(nextSceneName))
         {
@@ -67,6 +71,7 @@ public class GameFlowUI : MonoBehaviour
     public void RestartLevel()
     {
         if (transitioning) return;
+        AudioManager.Instance?.PlayButton();
         transitioning = true;
         scoreManager.RestartLevel();
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
@@ -75,6 +80,7 @@ public class GameFlowUI : MonoBehaviour
     public void NextLevel()
     {
         if (transitioning || string.IsNullOrEmpty(nextSceneName)) return;
+        AudioManager.Instance?.PlayButton();
         transitioning = true;
         SceneManager.LoadScene(nextSceneName);
     }
@@ -82,9 +88,20 @@ public class GameFlowUI : MonoBehaviour
     public void PlayAgain()
     {
         if (transitioning) return;
+        AudioManager.Instance?.PlayButton();
         transitioning = true;
         scoreManager.StartNewGame();
         SceneManager.LoadScene("Level1");
+    }
+
+    public void BackToHome()
+    {
+        if (transitioning) return;
+        AudioManager.Instance?.PlayButton();
+        transitioning = true;
+        scoreManager.StartNewGame();
+        BlocksGameplay = false;
+        SceneManager.LoadScene("Home");
     }
 
     public void ShowLockedExit()
