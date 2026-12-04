@@ -49,7 +49,17 @@ The player explores the maze, collects coins, and answers C++ questions to unloc
 
 ## 📸 Game Screenshots
 
-Coming soon.
+| Main Menu | Level 1 |
+|---|---|
+| ![Main Menu](Screenshots/main-menu.png) | ![Level 1](Screenshots/level1.png) |
+
+| Level 2 | Level 3 |
+|---|---|
+| ![Level 2](Screenshots/level2.png) | ![Level 3](Screenshots/level3.png) |
+
+| Programming Challenge | Victory Screen |
+|---|---|
+| ![Question](Screenshots/question.png) | ![Victory](Screenshots/victory.png) |
 
 ## 🛠️ Technologies Used
 
