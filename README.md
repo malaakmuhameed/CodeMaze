@@ -82,11 +82,11 @@ The player explores the maze, collects coins, and answers C++ questions to unloc
 
 ## 📥 Download the Game
 
-[![Download CodeMaze](https://img.shields.io/badge/Download-CodeMaze%20v1.0.0-2ea44f?style=for-the-badge&logo=windows)](https://github.com/malaakmuhameed/CodeMaze/releases/tag/v1.0.0)
+[![Download CodeMaze](https://img.shields.io/badge/Download-CodeMaze%20v1.0.0-2ea44f?style=for-the-badge&logo=windows)](https://github.com/malaakmuhameed/CodeMaze/releases/download/v1.0.0/CodeMaze-Windows-v1.0.0.zip)
 
 ### Installation
 
-1. Download the Windows ZIP file.
+1. Download the ZIP file.
 2. Extract all files.
 3. Run `CodeMaze.exe`.
 4. Enjoy the game!
