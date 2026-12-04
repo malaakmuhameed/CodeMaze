@@ -95,12 +95,12 @@ No Unity installation is required.
 
 ## 👥 Development Team
 
-- Malak Mohamed
-- Shahd Wael
-- Aya Ashraf
-- Nagwa Mohamed
-- Mahmoud Elazab
-- Mahmoud Menesy
+- [Malak Mohamed](https://github.com/malaakmuhameed)
+- [Shahd Wael](https://github.com/shahddwaell)
+- [Aya Ashraf](https://github.com/ayaashrz123-stack)
+- [Nagwa Mohamed](https://github.com/nagwamohamed9088-bit)
+- [Mahmoud Elazab](https://github.com/mahmoudelazab7)
+- [Mahmoud Menesy](https://github.com/mahmoudmenesy)
 
 ## 🎓 Academic Information
 
